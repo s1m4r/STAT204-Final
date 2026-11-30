@@ -1,5 +1,5 @@
 ## Overview
-This project analyzes the RNA bulk sequences of human embroyos with data from public datasets against the Shariati Lab's own data. The goal of this project is to verify the validity of the Shariati Lab's data through statistical analysis, namely PCA plots. To craete the plots locally, run the main file plot_PCS.R to generate them to PCA_outputs. 
+This project analyzes the RNA bulk sequences of human embroyos with data from public datasets against the Shariati Lab's own data. The goal of this project is to verify the validity of the Shariati Lab's data through statistical analysis, namely PCA plots. To craete the plots locally, run the main file `plot_PCS.R` to generate them to `PCA_outputs`. 
 
 ## Datasets
 
@@ -9,7 +9,6 @@ This project analyzes the RNA bulk sequences of human embroyos with data from pu
   - Zhao
 - **Provided by Lab**
   - Shariati
-
 
 
 ## Setup & Installation
@@ -33,16 +32,19 @@ Once Git LFS is enabled, clone the repository normally
 ### Installing Packages: BiocManager
 Some packages require BiocManager to install, use this command to install every required package before running the file. 
 
-    install.packages("BiocManager") 
+```r
+install.packages("BiocManager")
 
-    BiocManager::install(c(
-    "DESeq2",
-    "limma",
-    "Seurat",
-    "ggplot2",
-    "ggrepel",
-    "ggforce",
-    "dplyr",
-    "readr",
-    "matrixStats"
-    ), update = FALSE, ask = FALSE)
+BiocManager::install(c(
+  "DESeq2",
+  "limma",
+  "Seurat",
+  "ggplot2",
+  "ggrepel",
+  "ggforce",
+  "dplyr",
+  "readr",
+  "matrixStats"
+), update = FALSE, ask = FALSE)
+```
+
