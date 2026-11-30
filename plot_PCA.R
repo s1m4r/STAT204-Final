@@ -112,8 +112,9 @@ df2$group <- factor(df2$group, levels = intersect(names(joint_colors), df2$group
 
 shapes <- c(Jang = 16, Shariati = 17, Soncin = 15)
 p2 <- ggplot(df2, aes(PC1, PC2)) +
-  ggforce::geom_mark_ellipse(aes(group = group), colour = "red", linewidth = 0.25,
-                             expand = unit(2, "mm")) +
+  ggforce::geom_mark_hull(aes(group = as.integer(group)), concavity = 10, colour = "red", linewidth = 0.25,
+                             expand = unit(3, "mm"), radius = unit(3, "mm")) +
+  coord_fixed() + 
   geom_point(aes(colour = group, shape = dataset), size = 3, alpha = 0.9) +
   scale_colour_manual(values = joint_colors) +
   scale_shape_manual(values = shapes) +
