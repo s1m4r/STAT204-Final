@@ -1,0 +1,91 @@
+---
+title: "Final Report"
+author: "Avlyn Singer, Simar Atwal"
+date: December 7, 2026
+format:
+  html:
+    toc: true
+    code-fold: true
+---
+# Setup Code
+Importing Libraries, Session Info, Helper Functions, Loading Dataset
+```{r}
+suppressPackageStartupMessages({
+  library(DESeq2); library(ggplot2); library(ggrepel); library(dplyr)
+})
+
+sessionInfo()
+
+root_dir <- "."
+out_dir  <- file.path(root_dir, "PCA_outputs")
+dir.create(out_dir, showWarnings = FALSE)
+
+## ---- Colors -----------------------------------------------------------------
+lab_colors <- c("grhl1_3" = "#9043B7", "gata2_3 tfap2a_c" = "#C180D2",
+                "Control_gRNA" = "#D3D3D3", "No_gRNA" = "#9E9E9E")
+
+joint_colors <- c(lab_colors, "H9_hESC_d0" = "#696969",
+                  "ESTSLC" = "#A0D2E7", "H9_TSC_p6" = "#81B1D5",
+                  "TSC" = "#3D60A7", "TSC_1048" = "#26408B", "TSC_1049" = "#0F084B",
+                  "CTB_1stE" = "#C5DE83", "ST" = "#F7B0DB", "ESST" = "#FACFEC",
+                  "EVT" = "#23BB98", "ESEVT" = "#82DFC6", "H9_BMP4_d4" = "#B52471")
+
+lineage_colors <- c("Zygote"= "#999999", "2-4 cell"= "#f39b7f", "8 cell"= "#f8766d",
+                    "Morula"= "#ff7f0e", "Prelineage"="#c49c94", "ICM"= "#bc81ff",
+                    "Epiblast"= "#00b813", "PriS"= "#f863df", "Mesoderm"= "#00c1a7",
+                    "AdvMes"= "#e9842c", "Axial Mes"= "#094334", "Amnion"= "#e71f19",
+                    "ExE_Mes"= "#0085ee", "Hypoblast"= "#7c96ff", "DE"= "#a4c9dd",
+                    "YSE"= "#ea628e", "TE"= "#00b5ee", "CTB"= "#9ca700",
+                    "STB"= "#f7b6d2", "EVT"= "#54b986", "Erythroblasts"= "#393b79",
+                    "HEP"= "#00ebed", "EPI.PrE.INT"= "#8ccc6e")
+
+## ---- Helpers ----------------------------------------------------------------
+# Raw counts (first column = Ensembl ID) + metadata (sample, group), keeping colored groups only
+load_dataset <- function(name, colors) {
+  df   <- readr::read_csv(file.path(root_dir, name, "gene_counts_raw.csv"), show_col_types = FALSE)
+  meta <- readr::read_csv(file.path(root_dir, name, "metadata.csv"), show_col_types = FALSE)
+  meta <- meta[meta$group %in% names(colors), ]
+  counts <- round(as.matrix(df[, meta$sample]))
+  rownames(counts) <- sub("\\..*$", "", df[[1]])  # strip Ensembl version
+  list(counts = counts, meta = data.frame(sample = meta$sample, group = meta$group, dataset = name))
+}
+
+run_vst <- function(counts, coldata) {
+  storage.mode(counts) <- "integer"
+  dds <- DESeqDataSetFromMatrix(counts, coldata, design = ~ 1)
+  assay(vst(dds[rowSums(counts(dds) >= 10) >= 3, ], blind = TRUE))
+}
+
+pca_top <- function(mat, ntop) {
+  sel <- order(matrixStats::rowVars(mat), decreasing = TRUE)[1:min(ntop, nrow(mat))]
+  pca <- prcomp(t(mat[sel, ]))
+  pca$pct <- round(100 * pca$sdev^2 / sum(pca$sdev^2))
+  pca$genes <- rownames(mat)[sel]
+  pca
+}
+
+axis_labs <- function(pct) labs(x = paste0("PC1: ", pct[1], "% variance"),
+                                y = paste0("PC2: ", pct[2], "% variance"))
+
+shariati <- load_dataset("Shariati", lab_colors)
+```
+
+# Introduction
+## Research Question
+
+## Background
+
+## Dataset
+
+## Objectives
+
+
+# Exploratory Data Analysis
+
+# Methods
+
+# Results
+
+# Discussion & Conclusion
+
+# References
