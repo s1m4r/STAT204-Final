@@ -100,14 +100,14 @@ shariati <- load_dataset("Shariati", lab_colors)
 The goal is to compare the data produced from The Shariati Lab when they performed tophoblast-inducing experiments with verified data from other labs. We want to visualize the three datasets from each lab on one plot to deduce whether genes of similar lineages group together accross labs. Further, we also want to make sure that runs of the same experiment produce similar results to verify the validity of the experiment. Finally, we also want to see whether the induced cells successfully mimic the trophoblast stage of development. 
 
 ## Background
-A human embryo's first fate decision splits cells into those that will form the baby and those that will form the support tissues. The outer layer, the trophectoderm (TE), goes on to build the placenta. Its descendants, called trophoblast, include cytotrophoblast (CTB, the stem-like layer), syncytiotrophoblast (ST, which makes pregnancy hormones) and extravillous trophoblast (EVT, which invades the uterus). Early placental development is hard to study directly, so labs grow human embryonic stem cells (hESCs) in a dish and try to steer them toward trophoblast.
+A human embryo's first fate decision splits cells into those that will form the baby and those that will form the support tissues. The outer layer, the trophectoderm (TE), goes on to build the placenta. Its descendants, called trophoblast, include cytotrophoblast (CTB, the stem-like layer), syncytiotrophoblast (ST, which makes pregnancy hormones) and extravillous trophoblast (EVT, which invades the uterus) [1]. Early placental development is hard to study directly, so labs grow human embryonic stem cells (hESCs) in a dish and try to steer them toward trophoblast [2], [3], [4].
 
-The Shariati lab used the human embryo reference tool to find GRHL1 and GRHL3 to be highly enriched in TE, STB, CTB, with GRHL1 also expressed in EVT. Unlike the TEtra factors, GRHL1/3 have not been tested as drivers of TE fate, so the lab formed the goal to test whether activating them alone is enough to drive trophoblast fate. 
+The Shariati lab used the human embryo reference tool to find GRHL1 and GRHL3 to be highly enriched in TE, STB, CTB, with GRHL1 also expressed in EVT. Unlike the TEtra factors, GRHL1/3 have not been tested as drivers of TE fate, so the lab formed the goal to test whether activating them alone is enough to drive trophoblast fate [5]. 
 
 ## Dataset Description
-The Shariati data comes directly from the lab, it contains 78431 rows which each represent the counts of each different gene. There are 8 columns, one for each experiment. 
+The Shariati data comes directly from the lab, it contains 78431 rows which each represent the counts of each different gene [6], [7]. There are 8 columns, one for each experiment. 
 
-The Soncin, Jang, and Zhao datasets are sourced as publicly available datasets. Similarly, each row of Soncin and Jang represent the counts of a specific gene, while columns are different cell samples. Zhao is an accumulation of multiple datasets to create a finished sequenced embryo. 
+The Soncin [8], Jang[2], and Zhao [4] datasets are sourced as publicly available datasets. Similarly, each row of Soncin and Jang represent the counts of a specific gene, while columns are different cell samples. Zhao is an accumulation of multiple datasets to create a finished sequenced embryo. 
 Soncin: 78431 x 18
 Jang: 78431 x 12
 Zhao: 28866 x 22
@@ -162,7 +162,7 @@ most_distinct  <- names(which.max(mean_to_others))
 
 Before building the models, we checked that the Shariati libraries are in good condition to be assessed against the other datasets. We did not test the quality of the public datasets since the tests were already run through the labs that created the data. For these plots, we dropped genes whose total count across all samples was 5 or less, which is a lighter cut than the filter used for PCA (see Methods).
 
-**Sequencing depth:** Library sizes range from 'round(min(lib_size), 1)' to 'round(max(lib_size), 1)' million assigned reads per sample. DESeq2 median-of-ratios size factors range from 'round(min(size_fac), 2)' to 'round(max(size_fac), 2', so no sample needs an extreme depth correction before samples could be compared.
+**Sequencing depth:** Library sizes range from 'round(min(lib_size), 1)' to 'round(max(lib_size), 1)' million assigned reads per sample. DESeq2 [9] median-of-ratios size factors range from 'round(min(size_fac), 2)' to 'round(max(size_fac), 2', so no sample needs an extreme depth correction before samples could be compared.
 
 ```{r}
 #| label: fig-qc-box
@@ -203,7 +203,7 @@ plot(rowMeans(logcounts), matrixStats::rowSds(logcounts),
      main = "Log2 counts: sd vs mean", xlab = "Mean log2(count + 1)", ylab = "SD")
 ```
 
-**Mean-variance relationship:** On raw counts, the points form a wider range. Genes averaging a few hundred counts vary by a few hundred, while genes averaging several thousand vary by about 1000-5000. If PCA was done on this scale, the plots would be driven by the most highly expressed genes, instead of the most informative. On the log2 scale, this reverses. The standard deviation is the largest for genes with a mean log2 count below around 5, and it shrinks steadily to around 0.5 for the most highly expressed genes. Genes with low counts would dominate instead, since near zero the psedo-count and sampling noise turn small random differences into large log-fold changes. Neither scale gives stable variance, which is why we use DESeq2's variance-stabilizing transform (VST) for every analysis performed below.
+**Mean-variance relationship:** On raw counts, the points form a wider range. Genes averaging a few hundred counts vary by a few hundred, while genes averaging several thousand vary by about 1000-5000. If PCA was done on this scale, the plots would be driven by the most highly expressed genes, instead of the most informative. On the log2 scale, this reverses. The standard deviation is the largest for genes with a mean log2 count below around 5, and it shrinks steadily to around 0.5 for the most highly expressed genes. Genes with low counts would dominate instead, since near zero the psedo-count and sampling noise turn small random differences into large log-fold changes. Neither scale gives stable variance, which is why we use DESeq2's variance-stabilizing transform (VST) [9] for every analysis performed below.
 
 ```{r}
 #| label: fig-qc-dist
@@ -251,7 +251,7 @@ $\mu_g$ is the overall gene expression of a gene, $\beta_{g, d(i)}$ is the avera
 To see which real human embryo cells the Shariati lab's cells resemble, we aggregated the Zhao single-cell embryo Seurat object into groups by using Seurat's 'AggregateExpression' and summing the raw RNA counts across cells of the same lineage and source study. Profiles with less than 10 cells were removed since they would not meaningfully contribute to the final representation. Then we mapped Shariati gene IDs to the GENCODE v49 gene symbols and summed the counts where multiple IDs mapped to the same symbol. Then, we applied VST jointly across the combined matrix of both datasets, fitting the PCA using only the Zhao embryo reference samples (top 500 variable genes) and projected each Shariati lab sample onto the axis. 
 
 ## Software Packages
-Packages used include DESeq2 (Love et al., 2014) for count filtering and VST normalization, limma (Ritchie et al., 2015) for linear batch removal, Seurat (Hao et al., 2021) for single-cell pseudobulk aggregation, matrixStats (Bengtsson, 2024) for fast row-variance gene selection, readr (Wickham et al., 2024) and dplyr (Wickham et al., 2023) for data loading and manipulation, and ggplot2 (Wickham, 2016), ggrepel (Slowikowski, 2024), and ggforce (Pedersen, 2024) for visualization.
+Packages used include DESeq2 [9] (Love et al., 2014) for count filtering and VST normalization, limma [10] (Ritchie et al., 2015) for linear batch removal, Seurat [11] (Hao et al., 2021) for single-cell pseudobulk aggregation, matrixStats (Bengtsson, 2024) for fast row-variance gene selection, readr (Wickham et al., 2024) and dplyr (Wickham et al., 2023) for data loading and manipulation, and ggplot2 (Wickham, 2016), ggrepel (Slowikowski, 2024), and ggforce (Pedersen, 2024) for visualization.
 
 # Results
 
@@ -482,11 +482,10 @@ sessionInfo()
 [3] C. Krendl et al., “GATA2/3-TFAP2A/C transcription factor network couples human pluripotent stem cell differentiation to trophectoderm with repression of pluripotency,” Proc Natl Acad Sci U S A, vol. 114, no. 45, pp. E9579–E9588, Nov. 2017, doi: 10.1073/pnas.1708341114. 
 [4] C. Zhao et al., “A comprehensive human embryo reference tool using single-cell RNA-sequencing data,” Nat Methods, vol. 22, no. 1, pp. 193–206, 2025, doi: 10.1038/s41592-024-02493-2.
 [5] C. Guiltinan, G. A. Lodewijk, S. Kozuki, and S. A. Shariati, “Understanding human embryogenesis by building programmable stem cell-based models,” Trends in Cell Biology, vol. 35, no. 11, pp. 907–910, Nov. 2025, doi: 10.1016/j.tcb.2025.08.003.
-[6] F. Soncin, et al., “Derivation of functional trophoblast stem cells from primed human pluripotent stem cells,” Stem Cell Reports, June 2022, doi: 10.1016/j.stemcr.2022.04.013 
-[7] R. Patro, G. Duggal, M. I. Love, R. A. Irizarry, and C. Kingsford, "Salmon provides fast and bias-aware quantification of transcript expression," Nat Methods, vol. 14, pp. 417–419, 2017.
-[8] C. Soneson, M. I. Love, and M. D. Robinson, "Differential analyses for RNA-seq: transcript-level estimates improve gene-level inferences," F1000Research, vol. 4, 1521, 2015.
+[6] R. Patro, G. Duggal, M. I. Love, R. A. Irizarry, and C. Kingsford, "Salmon provides fast and bias-aware quantification of transcript expression," Nat Methods, vol. 14, pp. 417–419, 2017.
+[7] C. Soneson, M. I. Love, and M. D. Robinson, "Differential analyses for RNA-seq: transcript-level estimates improve gene-level inferences," F1000Research, vol. 4, 1521, 2015.
+[8] F. Soncin, et al., “Derivation of functional trophoblast stem cells from primed human pluripotent stem cells,” Stem Cell Reports, June 2022, doi: 10.1016/j.stemcr.2022.04.013 
 [9] M. I. Love, W. Huber, and S. Anders, "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2," Genome Biol, vol. 15, 550, 2014.
-[10] Z. Gu, R. Eils, and M. Schlesner, "Complex heatmaps reveal patterns and correlations in multidimensional genomic data," Bioinformatics, vol. 32, no. 18, pp. 2847–2849, 2016.
-[11] M. E. Ritchie et al., "limma powers differential expression analyses for RNA-sequencing and microarray studies," Nucleic Acids Res, vol. 43, no. 7, e47, 2015.
-[12] Y. Hao et al., "Dictionary learning for integrative, multimodal and scalable single-cell analysis," Nat Biotechnol, vol. 42, pp. 293–304, 2024.
+[10] M. E. Ritchie et al., "limma powers differential expression analyses for RNA-sequencing and microarray studies," Nucleic Acids Res, vol. 43, no. 7, e47, 2015.
+[11] Y. Hao et al., "Dictionary learning for integrative, multimodal and scalable single-cell analysis," Nat Biotechnol, vol. 42, pp. 293–304, 2024.
 
