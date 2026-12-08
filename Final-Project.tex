@@ -65,46 +65,6 @@
 \fi
 \makeatother
 
-\usepackage{color}
-\usepackage{fancyvrb}
-\newcommand{\VerbBar}{|}
-\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
-\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
-% Add ',fontsize=\small' for more characters per line
-\usepackage{framed}
-\definecolor{shadecolor}{RGB}{241,243,245}
-\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
-\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
-\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
-\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
-\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
-\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
-\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
-\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
-\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
-\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
-\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
 
 \usepackage{longtable,booktabs,array}
 \newcounter{none} % for unnumbered tables
@@ -251,8 +211,6 @@ limit how strongly these conclusions can be stated.
 \end{frontmatter}
     
 
-\section{Setup}\label{setup}
-
 \section{Introduction}\label{introduction}
 
 \subsection{Research Question}\label{research-question}
@@ -286,32 +244,124 @@ activating them alone is enough to drive trophoblast fate.
 
 \subsection{Dataset Description}\label{dataset-description}
 
-\subsection{Study Objectives}\label{study-objectives}
+The Shariati data comes directly from the lab, it contains 78431 rows
+which each represent the counts of each different gene. There are 8
+columns, one for each experiment.
 
-\subsection{Using CSL}\label{using-csl}
+The Soncin, Jang, and datasets are sourced as publicly available
+datasets. Similarly, each row of Soncin and Jang represent the counts of
+a specific gene, while columns are different cell samples. Zhao is an
+accumulation of multiple datasets to create a finished sequenced embryo.
 
-If \texttt{cite-method} is set to \texttt{citeproc} in
-\texttt{elsevier\_article()}, then pandoc is used for citations instead
-of \texttt{natbib}. In this case, the \texttt{csl} option is used to
-format the references. By default, this template will provide an
-appropriate style, but alternative \texttt{csl} files are available from
-\url{https://www.zotero.org/styles?q=elsevier}. These can be downloaded
-and stored locally, or the url can be used as in the example header.
+\section{Exploratory Data Analysis}\label{exploratory-data-analysis}
 
-\section{Equations}\label{equations}
+\subsection{Summary Statistics}\label{summary-statistics}
 
-Here is an equation: \[ 
-  f_{X}(x) = \left(\frac{\alpha}{\beta}\right)
-  \left(\frac{x}{\beta}\right)^{\alpha-1}
-  e^{-\left(\frac{x}{\beta}\right)^{\alpha}}; 
-  \alpha,\beta,x > 0 .
-\]
+\subsection{Data Visualization}\label{data-visualization}
 
-Inline equations work as well: \(\sum_{i = 2}^\infty\{\alpha_i^\beta\}\)
+\subsection{Data Quality Assessment}\label{data-quality-assessment}
 
-\section{Figures and tables}\label{figures-and-tables}
+\section{Preliminary insights}\label{preliminary-insights}
 
-Figure~\ref{fig-meaningless} is generated using an R chunk.
+\section{Methods}\label{methods}
+
+\subsection{Data Filtering}\label{data-filtering}
+
+The data has a lot of genes with low counts that would not contribute
+any meaningful information and add noise. So, we kept only genes that
+had counts greater than 10 in 3 or more samples. It was important to
+check across samples since a gene unimportat in one sample could be
+prominent in others. However, it should still hold relevance accross
+multiple samples, so we settled on a minimum of 3 samples required with
+counts higher than 10.
+
+\subsection{Stablize Variation}\label{stablize-variation}
+
+If we fed raw counts directly into Principal Component Analysis (PCA), a
+handful of high count genes would dominate the entire plot. Conversely,
+taking a simple logarithm exaggerates tiny random fluctuations in
+near-zero genes. So, unsupervised VST was applied to stabilize variance,
+it puts count data on a log-like scale with stable variance. The DESeq2
+library's VST function is standard for RNA sequencing, it makes it so
+that genes with high counts so not dominate through high variance. In
+RNA sequences, genes with lower counts naturally have lower variance and
+genes with higher counts have much greater variance. It corrects the
+variance according to the following formula:
+\[y_{gi} = f\left(\frac{K_{gi}}{s_i}\right) = \int^{K_{gi}/s_i} \frac{du}{\sqrt{u + \hat{\alpha}(u)u^2}}\]
+In simple terms, what VST does is first divide each sample's counts by a
+size factor to adjust for differences in sequencing depth, then smoothly
+rescales the numbers, so that each gene has about the same level of
+random measurement noise regardless of whether it as high or low counts;
+at low levels, it prevents noise from blowing up and acts like a
+standard log at a higher scale.
+
+\subsection{PCA Plot}\label{pca-plot}
+
+We decided to use a PCA plot because each cell contains thousands of
+genes, so it difficult to visualize the similarity between different
+cells through traditional plotting. A PCA plot is used to condense this
+information into PC values, which capture the largest differences across
+samples. For each experiment, we focused on the top 500 (Shariati only
+\& Zhao) or 1000 (Joint Plot) genes so that uninformative genes would
+not create noise. Then, prcomp centered each gene at 0 and decomposed
+the matrix using Single Value Decomposition. We kept prcomp's default
+setting of centering without scaling (center = TRUE, scale. = FALSE)
+because VST had already removed noise, genes that still showed large
+swings reflected genuine biological differences.
+
+\subsection{Batch Normalization}\label{batch-normalization}
+
+In the Joint PCA plot, we are comparing 3 different labs' datasets so we
+first intersected the shared gene IDs across all the datasets and
+applied VST jointly. Due to differences in lab protocols and sequencing
+equiptment, every gene's baseline gets shifted up or down depending on
+which lab the data comes from. So, we used limma's
+\texttt{removeBatchEffect} function to fit an additive model for each
+gene:
+\[y_{gi} = \mu_g + \beta_{g, d(i)} + \varepsilon_{gi}, \quad \text{where } \sum_{d=1}^3 \beta_{g,d} = 0\]
+\(\mu_g\) is the overall gene expression of a gene, \(\beta_{g, d(i)}\)
+is the average offset caused by dataset \(d(i)\), and
+\(\varepsilon_{gi}\) is the remaining sample-specific variation. In
+plain terms, subtracting the average offset centers every dataset at the
+same baseline. Then, we selected the top 1000 genes for join pca. In the
+plot, hulls are drawn around samples from the same cell group
+experiment, they represent repeats of the same experiment so they were
+added to highlight that.
+
+\subsection{Projection}\label{projection}
+
+To see which real human embryo cells the Shariati lab's cells resemble,
+we aggregated the Zhao single-cell embryo Seurat object into groups by
+using Seurat's `AggregateExpression' and summing the raw RNA counts
+across cells of the same lineage and source study. Profiles with less
+than 10 cells were removed since they would not meaningfully contribute
+to the final representation. Then we mapped Shariati gene IDs to the
+GENCODE v49 gene symbols and summed the counts where multiple IDs mapped
+to the same symbol. Then, we applied VST jointly across the combined
+matrix of both datasets, fitting the PCA using only the Zhao embryo
+reference samples (top 500 variable genes) and projected each Shariati
+lab sample onto the axis.
+
+\subsection{Software Packages}\label{software-packages}
+
+Packages used include DESeq2 (Love et al., 2014) for count filtering and
+VST normalization, limma (Ritchie et al., 2015) for linear batch
+removal, Seurat (Hao et al., 2021) for single-cell pseudobulk
+aggregation, matrixStats (Bengtsson, 2024) for fast row-variance gene
+selection, readr (Wickham et al., 2024) and dplyr (Wickham et al., 2023)
+for data loading and manipulation, and ggplot2 (Wickham, 2016), ggrepel
+(Slowikowski, 2024), and ggforce (Pedersen, 2024) for visualization.
+
+\section{Results}\label{results}
+
+\subsection{Summary}\label{summary}
+
+\subsection{Model Fitting and
+diagnostics}\label{model-fitting-and-diagnostics}
+
+\subsection{parameter interpretations}\label{parameter-interpretations}
+
+\subsection{key findings}\label{key-findings}
 
 \begin{figure}
 
@@ -324,42 +374,6 @@ Figure~\ref{fig-meaningless} is generated using an R chunk.
 \caption{\label{fig-meaningless}A meaningless scatterplot}
 
 \end{figure}%
-
-\section{Tables coming from R}\label{tables-coming-from-r}
-
-Tables can also be generated using R chunks, as shown in
-Table~\ref{tbl-simple} example.
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}\FunctionTok{head}\NormalTok{(mtcars)[,}\DecValTok{1}\SpecialCharTok{:}\DecValTok{4}\NormalTok{])}
-\end{Highlighting}
-\end{Shaded}
-
-{
-
-\begin{longtable}[]{@{}lrrrr@{}}
-
-\caption{\label{tbl-simple}Caption centered above table}
-
-\tabularnewline
-
-\toprule\noalign{}
-& mpg & cyl & disp & hp \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Mazda RX4 & 21.0 & 6 & 160 & 110 \\
-Mazda RX4 Wag & 21.0 & 6 & 160 & 110 \\
-Datsun 710 & 22.8 & 4 & 108 & 93 \\
-Hornet 4 Drive & 21.4 & 6 & 258 & 110 \\
-Hornet Sportabout & 18.7 & 8 & 360 & 175 \\
-Valiant & 18.1 & 6 & 225 & 105 \\
-
-\end{longtable}
-
-}
 
 \section*{References}\label{references}
 \addcontentsline{toc}{section}{References}
@@ -393,23 +407,26 @@ other attached packages:
 [13] BiocGenerics_0.58.1         generics_0.1.4             
 
 loaded via a namespace (and not attached):
- [1] SparseArray_1.12.3  lattice_0.23-1      hms_1.1.4          
- [4] digest_0.6.39       magrittr_2.0.5      evaluate_1.0.5     
- [7] grid_4.6.1          RColorBrewer_1.1-3  fastmap_1.2.0      
-[10] jsonlite_2.0.0      Matrix_1.7-6        scales_1.4.0       
-[13] codetools_0.2-20    abind_1.4-8         cli_3.6.6          
-[16] crayon_1.5.3        rlang_1.3.0         XVector_0.52.0     
-[19] bit64_4.8.6         withr_3.0.3         DelayedArray_0.38.2
-[22] yaml_2.3.12         otel_0.3.0          S4Arrays_1.12.1    
-[25] tools_4.6.1         parallel_4.6.1      tzdb_0.5.0         
-[28] BiocParallel_1.46.0 locfit_1.5-9.12     vctrs_0.7.3        
-[31] R6_2.6.1            lifecycle_1.0.5     bit_4.6.0          
-[34] vroom_1.7.1         pkgconfig_2.0.3     pillar_1.11.1      
-[37] gtable_0.3.6        glue_1.8.1          Rcpp_1.1.2         
-[40] xfun_0.62           tibble_3.3.1        tidyselect_1.2.1   
-[43] knitr_1.52          farver_2.1.2        htmltools_0.5.9    
-[46] rmarkdown_2.32      readr_2.2.0         compiler_4.6.1     
-[49] S7_1.0.0           
+ [1] gtable_0.3.6        xfun_0.62           lattice_0.23-1     
+ [4] tzdb_0.5.0          vctrs_0.7.3         tools_4.6.1        
+ [7] parallel_4.6.1      tibble_3.3.1        pkgconfig_2.0.3    
+[10] Matrix_1.7-6        RColorBrewer_1.1-3  S7_1.0.0           
+[13] lifecycle_1.0.5     compiler_4.6.1      farver_2.1.2       
+[16] textshaping_1.1.0   statmod_1.5.2       ggforce_0.5.0      
+[19] codetools_0.2-20    htmltools_0.5.9     yaml_2.3.12        
+[22] pillar_1.11.1       crayon_1.5.3        MASS_7.3-66        
+[25] BiocParallel_1.46.0 DelayedArray_0.38.2 limma_3.68.5       
+[28] abind_1.4-8         tidyselect_1.2.1    locfit_1.5-9.12    
+[31] digest_0.6.39       labeling_0.4.3      polyclip_1.10-7    
+[34] fastmap_1.2.0       grid_4.6.1          cli_3.6.6          
+[37] SparseArray_1.12.3  magrittr_2.0.5      S4Arrays_1.12.1    
+[40] readr_2.2.0         withr_3.0.3         scales_1.4.0       
+[43] bit64_4.8.6         rmarkdown_2.32      XVector_0.52.0     
+[46] bit_4.6.0           otel_0.3.0          ragg_1.5.2         
+[49] hms_1.1.4           evaluate_1.0.5      knitr_1.52         
+[52] rlang_1.3.0         Rcpp_1.1.2          glue_1.8.1         
+[55] tweenr_2.0.3        vroom_1.7.1         jsonlite_2.0.0     
+[58] R6_2.6.1            systemfonts_1.3.4  
 \end{verbatim}
 
 
