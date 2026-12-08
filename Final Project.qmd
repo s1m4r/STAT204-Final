@@ -476,6 +476,9 @@ The replicates from the GRHL1/3 line aren't inducing in the exact ways the TEtra
 sessionInfo()
 ```
 
+## AI Use Disclosure
+Claude was used for debugging the code, mainly because there were errors when implementing VST. This was verified by reading the documentation for VST and comparing that to the debugging solutions that Claude provided. Some of the writing was done in Google Docs and copied over, so the grammar suggestions were from the default used in Google Docs.
+
 # References {-}
 [1] J. Qin, W. Li, B. Lv, Z. Xue, and J. Xue, “Early differentiation and gene expression characteristics of trophoblast lineages,” Biol Reprod, vol. 108, no. 5, pp. 709–719, May 2023, doi: 10.1093/bi olre/ioad027. 
 [2] Y. J. Jang, M. Kim, B.-K. Lee, and J. Kim, “Induction of human trophoblast stem-like cells from primed pluripotent stem cells,” Proc Natl Acad Sci U S A, vol. 119, no. 20, p. e2115709119, May 2022, doi: 10.1073/pnas.2115709119. 
