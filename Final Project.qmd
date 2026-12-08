@@ -107,7 +107,10 @@ The Shariati lab used the human embryo reference tool to find GRHL1 and GRHL3 to
 ## Dataset Description
 The Shariati data comes directly from the lab, it contains 78431 rows which each represent the counts of each different gene. There are 8 columns, one for each experiment. 
 
-The Soncin, Jang, and datasets are sourced as publicly available datasets. Similarly, each row of Soncin and Jang represent the counts of a specific gene, while columns are different cell samples. Zhao is an accumulation of multiple datasets to create a finished sequenced embryo. 
+The Soncin, Jang, and Zhao datasets are sourced as publicly available datasets. Similarly, each row of Soncin and Jang represent the counts of a specific gene, while columns are different cell samples. Zhao is an accumulation of multiple datasets to create a finished sequenced embryo. 
+Soncin: 78431 x 18
+Jang: 78431 x 12
+Zhao: 28866 x 22
 
 # Exploratory Data Analysis
 
@@ -142,33 +145,25 @@ Packages used include DESeq2 (Love et al., 2014) for count filtering and VST nor
 
 # Results
 
-## Summary
-## Model Fitting and diagnostics
-## parameter interpretations
-## key findings 
-
+## Model 1: Shariati-Only
 
 ```{r}
-#| label: fig-meaningless
-#| fig-cap: A meaningless scatterplot
-#| fig-width: 5
-#| fig-height: 5
-#| fig-align: center
-#| out-width: 50%
-#| echo: false
-plot(runif(25), runif(25))
-```
-
-# References {-}
-
-<!-- REST OF CODE -->
-```{r}
-
 # ==============================================================================
 # 1) Shariati only
 # ==============================================================================
+vst1 <- run_vst(shariati$counts, shariati$meta)
 pca1 <- pca_top(run_vst(shariati$counts, shariati$meta), 500)
 df1  <- data.frame(pca1$x[, 1:2], shariati$meta)
+
+# ------ DIAGNOSTICS ------
+# Diagnostic 1: Mean-variance decoupling (check for VST)
+raw_log    <- log2(shariati$counts[rownames(vst1), ] + 1)
+cor_before <- cor(rowMeans(raw_log), matrixStats::rowSds(raw_log))
+cor_after  <- cor(rowMeans(vst1),    matrixStats::rowSds(vst1))
+
+# Diagnostic 2: Total Variance explained
+cum_var1 <- cumsum(pca1$sdev^2 / sum(pca1$sdev^2)) * 100
+# --------------------------
 
 p1 <- ggplot(df1, aes(PC1, PC2, colour = group, label = sample)) +
   geom_point(size = 4) +
@@ -179,17 +174,55 @@ p1 <- ggplot(df1, aes(PC1, PC2, colour = group, label = sample)) +
   theme_classic()
 ggsave(file.path(out_dir, "PCA_Shariati.png"), p1, width = 7, height = 5, dpi = 300)
 
+```
 
+```{r}
+#| label: fig-pca1
+#| fig-cap: "PCA of the top 500 most variable VST-normalized genes across Shariati lab samples (n = 8)."
+#| fig-width: 7
+#| fig-height: 5
+#| fig-align: center
+#| out-width: "85%"
+
+print(p1)
+```
+
+**Diagnostics:** Before VST, the mean–standard deviation correlation was `r round(cor_before, 3)`, which dropped to `r round(cor_after, 3)` after transformation. This shows that VST made it so that the mean no longer has a strong negative correlation with the standard devaition, or variance. Together, PC1 and PC2 explain `r round(cum_var1[2], 1)`% of the variance. `r round(cum_var1[2], 1)`% is significant, so the plot is a good representation. 
+
+**Key Findings:** This plot looks at just the Shariati lab to analyze how the samples within the data behave. Looking at just PC1, you can see that it clearly separates the no_gRNA samples from the rest, which is good since that shows that the cells that did go through gRNA are clearly different from the ones that did not. Looking at PC2, it helps separate the Tetra line, which shows a clear transcriptional shift meaning turning on those genes, noticeably changes which genes are more active compared to the other samples. Another thing we can notice is that the grhl1_3 is pretty close to the control G_RNA, which indicates that turning these genes on has a lesser impact than turning on the Tetra line. So we can see that within the dataset, the different lines' relationships to each other make sense. 
+
+
+## Model 2: Joint PCA
+```{r}
 # ==============================================================================
 # 2) Shariati + Jang + Soncin, dataset effect removed
 # ==============================================================================
+#
+
 sets   <- list(shariati, load_dataset("Jang", joint_colors), load_dataset("Soncin", joint_colors))
 common <- Reduce(intersect, lapply(sets, function(d) rownames(d$counts)))
 counts2 <- do.call(cbind, lapply(sets, function(d) d$counts[common, ]))
 meta2   <- do.call(rbind, lapply(sets, `[[`, "meta"))
 
+vst2 <- run_vst(counts2, meta2)
 mat2 <- limma::removeBatchEffect(run_vst(counts2, meta2), batch = meta2$dataset)
 pca2 <- pca_top(mat2, 1000)
+
+# ------ DIAGNOSTICS ------
+# Diagnostic 1: Mean-variance decoupling (VST check across joint matrix)
+raw_log2    <- log2(counts2[rownames(vst2), ] + 1)
+cor_before2 <- cor(rowMeans(raw_log2), matrixStats::rowSds(raw_log2))
+cor_after2  <- cor(rowMeans(vst2),     matrixStats::rowSds(vst2))
+
+# Diagnostic 2: Batch effect removal check (R^2 of dataset label on PC1)
+pca2_pre    <- pca_top(vst2, 1000)
+r2_batch_pre  <- summary(lm(pca2_pre$x[, 1] ~ meta2$dataset))$r.squared
+r2_batch_post <- summary(lm(pca2$x[, 1]     ~ meta2$dataset))$r.squared
+
+# Diagnostic 3: Cumulative variance explained
+cum_var2 <- cumsum(pca2$sdev^2 / sum(pca2$sdev^2)) * 100
+# ---------------------------
+
 df2  <- data.frame(pca2$x[, 1:2], meta2)
 df2$group <- factor(df2$group, levels = intersect(names(joint_colors), df2$group))
 
@@ -208,7 +241,27 @@ p2 <- ggplot(df2, aes(PC1, PC2)) +
   theme_classic()
 ggsave(file.path(out_dir, "PCA_Shariati_Jang_Soncin.png"), p2, width = 9, height = 6, dpi = 300)
 
+```
 
+
+```{r}
+#| label: fig-pca2
+#| fig-cap: "Joint PCA of Shariati, Jang, and Soncin samples across the top 1,000 shared variable genes after linear batch effect removal (limma::removeBatchEffect), with convex hulls outlining experimental groups."
+#| fig-width: 9
+#| fig-height: 6
+#| fig-align: center
+#| out-width: "90%"
+
+print(p2)
+```
+
+**Diagnostics:** Before VST, the mean–standard deviation correlation across the merged datasets was `r round(cor_before2, 3)`, shifting to `r round(cor_after2, 3)` after transformation, while `limma::removeBatchEffect` reduced the dataset $R^2$ on PC1 from `r round(r2_batch_pre, 3)` to `r sprintf("%.3f", r2_batch_post)`. Together, PC1 and PC2 explain `r round(cum_var2[2], 1)`% of the variance.
+
+**Key Findings:** This graph essentially plots the different lines from the different labs in one place, with the goal of looking at how different cells in varying stages of development compare with each other. Note that on lower half of the graph, the stem cells are the embryonic trophoblast-like stem cells, while the top half is the later stages of the trophoblast. Since the Shiriati lab data is in the middle, it's a good sign since it isn't too far in development, or too early. The trophoblast cells should be in that general area. Points from the same experiment should be close together, since it shows consistency. The Shariati experiments show very consistent results, with one red flag coming from the Jang dataset, the ESEVT line seems to have notably different results. 
+
+## Model 3: Shariati projected onto Zhao
+
+```{r}
 # ==============================================================================
 # 3) Shariati projected onto the Zhao embryo reference
 # ==============================================================================
@@ -244,6 +297,7 @@ is_ref  <- c(rep(TRUE, ncol(ref_counts)), rep(FALSE, ncol(lab_counts)))
 vmat <- run_vst(round(cbind(ref_counts[common3, ], lab_counts[common3, ])),
                 data.frame(row.names = c(ref_meta$pb_id, colnames(lab_counts)), is_ref))
 
+
 # PCA fit on reference only, Shariati samples projected onto it 
 # No batch correction since reference and Shariati don't share groups
 pca3 <- pca_top(vmat[, is_ref], 500)
@@ -270,10 +324,47 @@ ggsave(file.path(out_dir, "PCA_Shariati_Zhao.png"), p3, width = 10, height = 7, 
 
 message("Saved 3 plots to ", out_dir)
 
+# ------ DIAGNOSTICS ------
+# Diagnostic 1: Mean-variance decoupling (joint VST on reference + Shariati)
+raw_counts3 <- cbind(ref_counts[common3, ], lab_counts[common3, ])
+raw_log3    <- log2(raw_counts3[rownames(vmat), ] + 1)
+cor_before3 <- cor(rowMeans(raw_log3), matrixStats::rowSds(raw_log3))
+cor_after3  <- cor(rowMeans(vmat),     matrixStats::rowSds(vmat))
+
+# Diagnostic 2: Cumulative variance explained (within the Zhao embryo reference)
+cum_var3 <- cumsum(pca3$sdev^2 / sum(pca3$sdev^2)) * 100
+# -------------------------
+
 ```
 
+```{r}
+#| label: fig-pca3
+#| fig-cap: "Shariati lab samples projected onto the Zhao human embryo single-cell pseudobulk PCA space (fit on the top 500 variable genes of the reference; % variance reflects the reference only)."
+#| fig-width: 10
+#| fig-height: 7
+#| fig-align: center
+#| out-width: "95%"
 
+print(p3)
+```
+
+**Diagnostics:** Before VST, the mean–standard deviation correlation across the combined Zhao reference and Shariati counts was `r round(cor_before3, 3)`, which changed to `r round(cor_after3, 3)` after transformation. Within the Zhao embryo reference space (top 500 variable genes), PC1 and PC2 together explain `r round(cum_var3[2], 1)`% of the reference variance (`r pca3$pct[1]`% on PC1 and `r pca3$pct[2]`% on PC2), onto which the Shariati samples were projected without batch correction.
+
+**Key Results:** Whereas the other plots compared a few selected cell-line datasets against Shariati, they didn't show where Shariati falls when compared to a broad map of early embryo cell types. The Zhao embryo reference shows you how shariati compares to embryonic lineages and whether it actually is trophoblast-like. You can see that the lab data falls close to the center, near the amnion, which is a type of tissue that protects the embryo. Looking at PC2, the points line up closer to trophectoderm, rather than later stages, indicating the lab’s data reflects cells in early development stages. PC2 essentially reflects the stages of development, with earlier stages being at the bottom and later stages at the top. The lab data falls in line with the trophoblast cells on this axis. However, PC1 seperates the different parts of the embryo at the different stages of development. Here, the data is closer to the amnion cell type rather than trophoblast, which is an interesting finding. 
+
+# Discussion & Conclusion
+## Conclusion 
+answers to research questions here
+
+## Practical Implications & Insights
+
+## Limitations & Assumptions
+
+## Future Directions
 
 ```{r}
 sessionInfo()
 ```
+
+# References {-}
+

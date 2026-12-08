@@ -248,10 +248,11 @@ The Shariati data comes directly from the lab, it contains 78431 rows
 which each represent the counts of each different gene. There are 8
 columns, one for each experiment.
 
-The Soncin, Jang, and datasets are sourced as publicly available
+The Soncin, Jang, and Zhao datasets are sourced as publicly available
 datasets. Similarly, each row of Soncin and Jang represent the counts of
 a specific gene, while columns are different cell samples. Zhao is an
 accumulation of multiple datasets to create a finished sequenced embryo.
+Soncin: 78431 x 18 Jang: 78431 x 12 Zhao: 28866 x 22
 
 \section{Exploratory Data Analysis}\label{exploratory-data-analysis}
 
@@ -354,29 +355,130 @@ for data loading and manipulation, and ggplot2 (Wickham, 2016), ggrepel
 
 \section{Results}\label{results}
 
-\subsection{Summary}\label{summary}
-
-\subsection{Model Fitting and
-diagnostics}\label{model-fitting-and-diagnostics}
-
-\subsection{parameter interpretations}\label{parameter-interpretations}
-
-\subsection{key findings}\label{key-findings}
+\subsection{Model 1: Shariati-Only}\label{model-1-shariati-only}
 
 \begin{figure}
 
 \centering{
 
-\includegraphics[width=0.5\linewidth,height=\textheight,keepaspectratio]{Final-Project_files/figure-pdf/fig-meaningless-1.pdf}
+\includegraphics[width=0.85\linewidth,height=\textheight,keepaspectratio]{Final-Project_files/figure-pdf/fig-pca1-1.pdf}
 
 }
 
-\caption{\label{fig-meaningless}A meaningless scatterplot}
+\caption{\label{fig-pca1}PCA of the top 500 most variable VST-normalized
+genes across Shariati lab samples (n = 8).}
 
 \end{figure}%
 
-\section*{References}\label{references}
-\addcontentsline{toc}{section}{References}
+\textbf{Diagnostics:} Before VST, the mean--standard deviation
+correlation was -0.495, which dropped to -0.07 after transformation.
+This shows that VST made it so that the mean no longer has a strong
+negative correlation with the standard devaition, or variance. Together,
+PC1 and PC2 explain 84.7\% of the variance. 84.7\% is significant, so
+the plot is a good representation.
+
+\textbf{Key Findings:} This plot looks at just the Shariati lab to
+analyze how the samples within the data behave. Looking at just PC1, you
+can see that it clearly separates the no\_gRNA samples from the rest,
+which is good since that shows that the cells that did go through gRNA
+are clearly different from the ones that did not. Looking at PC2, it
+helps separate the Tetra line, which shows a clear transcriptional shift
+meaning turning on those genes, noticeably changes which genes are more
+active compared to the other samples. Another thing we can notice is
+that the grhl1\_3 is pretty close to the control G\_RNA, which indicates
+that turning these genes on has a lesser impact than turning on the
+Tetra line. So we can see that within the dataset, the different lines'
+relationships to each other make sense.
+
+\subsection{Model 2: Joint PCA}\label{model-2-joint-pca}
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.9\linewidth,height=\textheight,keepaspectratio]{Final-Project_files/figure-pdf/fig-pca2-1.pdf}
+
+}
+
+\caption{\label{fig-pca2}Joint PCA of Shariati, Jang, and Soncin samples
+across the top 1,000 shared variable genes after linear batch effect
+removal (limma::removeBatchEffect), with convex hulls outlining
+experimental groups.}
+
+\end{figure}%
+
+\textbf{Diagnostics:} Before VST, the mean--standard deviation
+correlation across the merged datasets was -0.365, shifting to 0.197
+after transformation, while \texttt{limma::removeBatchEffect} reduced
+the dataset \(R^2\) on PC1 from 0.626 to 0.000. Together, PC1 and PC2
+explain 49.2\% of the variance.
+
+\textbf{Key Findings:} This graph essentially plots the different lines
+from the different labs in one place, with the goal of looking at how
+different cells in varying stages of development compare with each
+other. Note that on lower half of the graph, the stem cells are the
+embryonic trophoblast-like stem cells, while the top half is the later
+stages of the trophoblast. Since the Shiriati lab data is in the middle,
+it's a good sign since it isn't too far in development, or too early.
+The trophoblast cells should be in that general area. Points from the
+same experiment should be close together, since it shows consistency.
+The Shariati experiments show very consistent results, with one red flag
+coming from the Jang dataset, the ESEVT line seems to have notably
+different results.
+
+\subsection{Model 3: Shariati projected onto
+Zhao}\label{model-3-shariati-projected-onto-zhao}
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.95\linewidth,height=\textheight,keepaspectratio]{Final-Project_files/figure-pdf/fig-pca3-1.pdf}
+
+}
+
+\caption{\label{fig-pca3}Shariati lab samples projected onto the Zhao
+human embryo single-cell pseudobulk PCA space (fit on the top 500
+variable genes of the reference; \% variance reflects the reference
+only).}
+
+\end{figure}%
+
+\textbf{Diagnostics:} Before VST, the mean--standard deviation
+correlation across the combined Zhao reference and Shariati counts was
+-0.043, which changed to 0.078 after transformation. Within the Zhao
+embryo reference space (top 500 variable genes), PC1 and PC2 together
+explain 58.1\% of the reference variance (37\% on PC1 and 22\% on PC2),
+onto which the Shariati samples were projected without batch correction.
+
+\textbf{Key Results:} Whereas the other plots compared a few selected
+cell-line datasets against Shariati, they didn't show where Shariati
+falls when compared to a broad map of early embryo cell types. The Zhao
+embryo reference shows you how shariati compares to embryonic lineages
+and whether it actually is trophoblast-like. You can see that the lab
+data falls close to the center, near the amnion, which is a type of
+tissue that protects the embryo. Looking at PC2, the points line up
+closer to trophectoderm, rather than later stages, indicating the lab's
+data reflects cells in early development stages. PC2 essentially
+reflects the stages of development, with earlier stages being at the
+bottom and later stages at the top. The lab data falls in line with the
+trophoblast cells on this axis. However, PC1 seperates the different
+parts of the embryo at the different stages of development. Here, the
+data is closer to the amnion cell type rather than trophoblast, which is
+an interesting finding.
+
+\section{Discussion \& Conclusion}\label{discussion-conclusion}
+
+\subsection{Conclusion}\label{conclusion}
+
+answers to research questions here
+
+\subsection{Practical Implications \&
+Insights}\label{practical-implications-insights}
+
+\subsection{Limitations \& Assumptions}\label{limitations-assumptions}
+
+\subsection{Future Directions}\label{future-directions}
 
 \begin{verbatim}
 R version 4.6.1 (2026-06-24)
@@ -430,6 +532,7 @@ loaded via a namespace (and not attached):
 \end{verbatim}
 
 
+\renewcommand\refname{References}
 \bibliography{bibliography.bib}
 
 
