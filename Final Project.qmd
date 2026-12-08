@@ -162,7 +162,7 @@ most_distinct  <- names(which.max(mean_to_others))
 
 Before building the models, we checked that the Shariati libraries are in good condition to be assessed against the other datasets. We did not test the quality of the public datasets since the tests were already run through the labs that created the data. For these plots, we dropped genes whose total count across all samples was 5 or less, which is a lighter cut than the filter used for PCA (see Methods).
 
-**Sequencing depth** Library sizes range from 'round(min(lib_size), 1)' to 'round(max(lib_size), 1)' million assigned reads per sample. DESeq2 median-of-ratios size factors range from 'round(min(size_fac), 2)' to 'round(max(size_fac), 2', so no sample needs an extreme depth correction before samples could be compared.
+**Sequencing depth:** Library sizes range from 'round(min(lib_size), 1)' to 'round(max(lib_size), 1)' million assigned reads per sample. DESeq2 median-of-ratios size factors range from 'round(min(size_fac), 2)' to 'round(max(size_fac), 2', so no sample needs an extreme depth correction before samples could be compared.
 
 ```{r}
 #| label: fig-qc-box
@@ -183,7 +183,7 @@ boxplot(logcounts, ylab = "Log2(Counts)", las = 2, col = statusCols,
 abline(h = median(logcounts), col = "blue")
 ```
 
-**Count distributions** On the raw scale, every box collapses onto zero. Most genes have low counts, and a few very highly expressed genes reach 2-3e+05 counts, which appear as outlier points. The raw plot mainly shows how right-skewed RNA-seq counts are, and why they must be transformed before analysis. After log2(count + 1), the samples look very similar. Every median sits near the overall median fo about 4, upper quartiles fall around 8, and every sample has whiskers reaching about 18. The lower quartiles sit around 1 to 1.5. The biggest difference s between the two No-gRNA replicates, as Line5_ReT_2 has a higher median and upper quartile than its replicate. Also, there are larger differences of the replicates of Line4_4d, but that line is not used in the analysis of this project since they correspond to factors we are not assessing. The gaps that are present are small compared to the overall spread, so no sample looks under sequenced or degraded, and no samples need to be removed.
+**Count distributions:** On the raw scale, every box collapses onto zero. Most genes have low counts, and a few very highly expressed genes reach 2-3e+05 counts, which appear as outlier points. The raw plot mainly shows how right-skewed RNA-seq counts are, and why they must be transformed before analysis. After log2(count + 1), the samples look very similar. Every median sits near the overall median fo about 4, upper quartiles fall around 8, and every sample has whiskers reaching about 18. The lower quartiles sit around 1 to 1.5. The biggest difference s between the two No-gRNA replicates, as Line5_ReT_2 has a higher median and upper quartile than its replicate. Also, there are larger differences of the replicates of Line4_4d, but that line is not used in the analysis of this project since they correspond to factors we are not assessing. The gaps that are present are small compared to the overall spread, so no sample looks under sequenced or degraded, and no samples need to be removed.
 
 ```{r}
 #| label: fig-qc-meansd
@@ -203,7 +203,7 @@ plot(rowMeans(logcounts), matrixStats::rowSds(logcounts),
      main = "Log2 counts: sd vs mean", xlab = "Mean log2(count + 1)", ylab = "SD")
 ```
 
-**Mean-variance relationship** On raw counts, the points form a wider range. Genes averaging a few hundred counts vary by a few hundred, while genes averaging several thousand vary by about 1000-5000. If PCA was done on this scale, the plots would be driven by the most highly expressed genes, instead of the most informative. On the log2 scale, this reverses. The standard deviation is the largest for genes with a mean log2 count below around 5, and it shrinks steadily to around 0.5 for the most highly expressed genes. Genes with low counts would dominate instead, since near zero the psedo-count and sampling noise turn small random differences into large log-fold changes. Neither scale gives stable variance, which is why we use DESeq2's variance-stabilizing transform (VST) for every analysis performed below.
+**Mean-variance relationship:** On raw counts, the points form a wider range. Genes averaging a few hundred counts vary by a few hundred, while genes averaging several thousand vary by about 1000-5000. If PCA was done on this scale, the plots would be driven by the most highly expressed genes, instead of the most informative. On the log2 scale, this reverses. The standard deviation is the largest for genes with a mean log2 count below around 5, and it shrinks steadily to around 0.5 for the most highly expressed genes. Genes with low counts would dominate instead, since near zero the psedo-count and sampling noise turn small random differences into large log-fold changes. Neither scale gives stable variance, which is why we use DESeq2's variance-stabilizing transform (VST) for every analysis performed below.
 
 ```{r}
 #| label: fig-qc-dist
@@ -223,9 +223,9 @@ pheatmap::pheatmap(dist_mat,
                    fontsize = 9)
 ```
 
-**Replicates** The No_gRNA samples (Line5_RSeT) are clearly the most distinct group. Both replicates are far from all six day-4 samples, and they are closer to each other than to any other samples. This matches PC1 which separates No_gRNA. The grhl1_3 (Line1_4d) and gata2_3 tfap2a_c (Line2_4d) replicates pairs are also each other's nearest neighbors, and they produce the darkest off-diagonal cells in the plot. The exception is from Control_gRNA pair as the two replicates are far, and this fits the observation previously shown that grhl1_3 lies close to Control_gRNA. 
+**Replicates:** The No_gRNA samples (Line5_RSeT) are clearly the most distinct group. Both replicates are far from all six day-4 samples, and they are closer to each other than to any other samples. This matches PC1 which separates No_gRNA. The grhl1_3 (Line1_4d) and gata2_3 tfap2a_c (Line2_4d) replicates pairs are also each other's nearest neighbors, and they produce the darkest off-diagonal cells in the plot. The exception is from Control_gRNA pair as the two replicates are far, and this fits the observation previously shown that grhl1_3 lies close to Control_gRNA. 
 
-**Summary** We can conclude that the data is fit to use. The libraries have comparable depth and nearly identical log2 distributions, and there isn't a sample that's a clear outlier. The slight concern is with Control_gRNA, whose two replicates differ about as much as each differs from the grhl1_3 samples. With only 'min(n_rep) - max(n_nep)' replicates per group, we cannot tell whether one control replicate is off or whether the group is more variable. Comparisons against Control_gRNA should be read with a bit of caution, although we also have No_gRNA to give a second baseline.
+**Summary:** We can conclude that the data is fit to use. The libraries have comparable depth and nearly identical log2 distributions, and there isn't a sample that's a clear outlier. The slight concern is with Control_gRNA, whose two replicates differ about as much as each differs from the grhl1_3 samples. With only 'min(n_rep) - max(n_nep)' replicates per group, we cannot tell whether one control replicate is off or whether the group is more variable. Comparisons against Control_gRNA should be read with a bit of caution, although we also have No_gRNA to give a second baseline.
 
 # Preliminary insights
 
@@ -464,13 +464,13 @@ print(p3)
 
 # Discussion & Conclusion
 ## Conclusion 
-answers to research questions here
-
-## Practical Implications & Insights
+Looking back at our research question, the goal was to compare data produced from the Shariati Lab against data from publications to deduce whether genes of similar lineages group together across labs. The quality control assessment proved that the data was accurate, as in there were enough gene counts from each line and replicate to continue comparison against public data. From our data visualization, we were able to infer that the cells from the Shariati Lab were induced to a later embryonic stage since the cells and control cells were all plotted on the PCA at a later time point then when the cells were at the beginning of their culture. Although, we cannot conclude if the cells developed into a strong trophoblast-like state since the points in Fig. 3. are closer to the reference to amnion.
 
 ## Limitations & Assumptions
+There are limitations when working with bulk RNA-seq and when using datasets across different labs. Bulk RNA-seq shows you the average across a whole line within an experiment, so you can't tell how each cell is arranging and changing as it's being induced. Bulk RNA-seq is helpful when you have an experiment with large cohorts, but in this case it was used instead of single cell RNA-seq because it is a lower cost and has a higher sample throughput. Batch correction had to be done to account for the fact that labs have different procedures and variations, such as different sequencing runs, reagent lots, sample prep days. Also, the human embryonic reference tool had to be pseudobulked when reduced its effecitve sample size to the number of biological replicates, which lowers its statistical power. These limitations reduce the effectiveness of the data analysis, but these are all features that must be addressed when working with data from cells.
 
 ## Future Directions
+The replicates from the GRHL1/3 line aren't inducing in the exact ways the TEtra line is, which means that changes need to be made to the wet lab procedure, such as using different reagents or having a different number of prep days. We now know that the GRHL1/3 line is inducing closer to amnion lineage, but we can't infer if the entire line is inducing toward amnion or just some subsets. To assess this, the lab should perfform immunoflourescence which will show individual cells and which lineage they're expressing. If the lab decides to run single cell RNA-seq, then the same types of data analysis of PCA can be done with datasets that are also single cell RNA-seq.
 
 ```{r}
 sessionInfo()
