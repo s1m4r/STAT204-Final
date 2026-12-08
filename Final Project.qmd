@@ -117,6 +117,116 @@ Zhao: 28866 x 22
 ## Summary Statistics
 ## Data Visualization
 ## Data Quality Assessment
+```{r}
+# ==============================================================================
+# 0) Data quality checks on the Shariati counts
+#    (adapted from bulk_rna_seq.R, sections 7 and 10)
+# ==============================================================================
+qc_meta <- shariati$meta
+qc_meta$group <- factor(qc_meta$group, levels = names(lab_colors))
+statusCols <- lab_colors[as.character(qc_meta$group)]
+ 
+# Light filter for these plots only (total count > 5); PCA uses the stricter
+# ">= 10 counts in >= 3 samples" filter described in Methods
+keep_qc    <- rowSums(shariati$counts) > 5
+filtCounts <- shariati$counts[keep_qc, ]
+logcounts  <- log2(filtCounts + 1)
+ 
+# Numbers quoted in the text
+lib_size   <- colSums(shariati$counts) / 1e6
+size_fac   <- DESeq2::estimateSizeFactorsForMatrix(filtCounts)
+med_log2   <- apply(logcounts, 2, median)
+cor_raw_qc <- cor(rowMeans(filtCounts), matrixStats::rowSds(filtCounts))
+n_rep      <- table(qc_meta$group)
+ 
+# Sample-to-sample Euclidean distances on VST data, ordered by group
+vst_qc   <- run_vst(shariati$counts, qc_meta)
+ord      <- order(qc_meta$group)
+dist_mat <- as.matrix(dist(t(vst_qc)))[ord, ord]
+grp_ord  <- qc_meta$group[ord]
+ 
+same_grp  <- outer(grp_ord, grp_ord, "==")
+off_diag  <- row(dist_mat) != col(dist_mat)
+within_d  <- mean(dist_mat[same_grp & off_diag])
+between_d <- mean(dist_mat[!same_grp])
+ 
+# For each sample: is its closest other sample in the same group?
+nn_group <- grp_ord[apply(dist_mat + diag(Inf, nrow(dist_mat)), 1, which.min)]
+nn_same  <- sum(nn_group == grp_ord)
+ 
+# Group that sits furthest from all the others on average
+mean_to_others <- sapply(levels(grp_ord), function(g)
+  mean(dist_mat[grp_ord == g, grp_ord != g]))
+most_distinct  <- names(which.max(mean_to_others))
+```
+
+Before building the models, we checked that the Shariati libraries are in good condition to be assessed against the other datasets. We did not test the quality of the public datasets since the tests were already run through the labs that created the data. For these plots, we dropped genes whose total count across all samples was 5 or less, which is a lighter cut than the filter used for PCA (see Methods).
+
+**Sequencing depth** Library sizes range from 'round(min(lib_size), 1)' to 'round(max(lib_size), 1)' million assigned reads per sample. DESeq2 median-of-ratios size factors range from 'round(min(size_fac), 2)' to 'round(max(size_fac), 2', so no sample needs an extreme depth correction before samples could be compared.
+
+```{r}
+#| label: fig-qc-box
+#| fig-cap: "Per-sample count distributions for the Shariati samples (genes with total count > 5), coloured by group using the colours from the rest of the report. The blue line marks the overall median."
+#| fig-subcap:
+#|   - "Raw counts"
+#|   - "log2(count + 1)"
+#| layout-ncol: 2
+#| fig-width: 6
+#| fig-height: 5
+ 
+par(mar = c(10, 4, 3, 1))
+boxplot(filtCounts, main = "Raw counts", las = 2, col = statusCols, cex.axis = 0.7)
+ 
+par(mar = c(10, 4, 3, 1))
+boxplot(logcounts, ylab = "Log2(Counts)", las = 2, col = statusCols,
+        main = "Log2(Counts)", cex.axis = 0.7)
+abline(h = median(logcounts), col = "blue")
+```
+
+**Count distributions** On the raw scale, every box collapses onto zero. Most genes have low counts, and a few very highly expressed genes reach 2-3e+05 counts, which appear as outlier points. The raw plot mainly shows how right-skewed RNA-seq counts are, and why they must be transformed before analysis. After log2(count + 1), the samples look very similar. Every median sits near the overall median fo about 4, upper quartiles fall around 8, and every sample has whiskers reaching about 18. The lower quartiles sit around 1 to 1.5. The biggest difference s between the two No-gRNA replicates, as Line5_ReT_2 has a higher median and upper quartile than its replicate. Also, there are larger differences of the replicates of Line4_4d, but that line is not used in the analysis of this project since they correspond to factors we are not assessing. The gaps that are present are small compared to the overall spread, so no sample looks under sequenced or degraded, and no samples need to be removed.
+
+```{r}
+#| label: fig-qc-meansd
+#| fig-cap: "Gene-wise standard deviation against mean across the Shariati samples."
+#| fig-subcap:
+#|   - "Raw counts (axes truncated at 10,000 / 5,000)"
+#|   - "log2(count + 1)"
+#| layout-ncol: 2
+#| fig-width: 6
+#| fig-height: 5
+ 
+plot(rowMeans(filtCounts), matrixStats::rowSds(filtCounts),
+     main = "Raw counts: sd vs mean", xlab = "Mean count", ylab = "SD",
+     xlim = c(0, 10000), ylim = c(0, 5000))
+ 
+plot(rowMeans(logcounts), matrixStats::rowSds(logcounts),
+     main = "Log2 counts: sd vs mean", xlab = "Mean log2(count + 1)", ylab = "SD")
+```
+
+**Mean-variance relationship** On raw counts, the points form a wider range. Genes averaging a few hundred counts vary by a few hundred, while genes averaging several thousand vary by about 1000-5000. If PCA was done on this scale, the plots would be driven by the most highly expressed genes, instead of the most informative. On the log2 scale, this reverses. The standard deviation is the largest for genes with a mean log2 count below around 5, and it shrinks steadily to around 0.5 for the most highly expressed genes. Genes with low counts would dominate instead, since near zero the psedo-count and sampling noise turn small random differences into large log-fold changes. Neither scale gives stable variance, which is why we use DESeq2's variance-stabilizing transform (VST) for every analysis performed below.
+
+```{r}
+#| label: fig-qc-dist
+#| fig-cap: "Euclidean distances between Shariati samples, computed on VST-transformed counts and ordered by group. Darker blue means more similar samples."
+#| fig-width: 7
+#| fig-height: 6
+#| fig-align: center
+#| out-width: "75%"
+ 
+anno <- data.frame(group = grp_ord, row.names = rownames(dist_mat))
+pheatmap::pheatmap(dist_mat,
+                   col = colorRampPalette(rev(RColorBrewer::brewer.pal(9, "Blues")))(255),
+                   cluster_rows = FALSE, cluster_cols = FALSE,
+                   annotation_row = anno, annotation_col = anno,
+                   annotation_colors = list(group = lab_colors),
+                   annotation_names_row = FALSE, annotation_names_col = FALSE,
+                   fontsize = 9)
+```
+
+**Replicates** The No_gRNA samples (Line5_RSeT) are clearly the most distinct group. Both replicates are far from all six day-4 samples, and they are closer to each other than to any other samples. This matches PC1 which separates No_gRNA. The grhl1_3 (Line1_4d) and gata2_3 tfap2a_c (Line2_4d) replicates pairs are also each other's nearest neighbors, and they produce the darkest off-diagonal cells in the plot. The exception is from Control_gRNA pair as the two replicates are far, and this fits the observation previously shown that grhl1_3 lies close to Control_gRNA. 
+
+**Summary** We can conclude that the data is fit to use. The libraries have comparable depth and nearly identical log2 distributions, and there isn't a sample that's a clear outlier. The slight concern is with Control_gRNA, whose two replicates differ about as much as each differs from the grhl1_3 samples. With only 'min(n_rep) - max(n_nep)' replicates per group, we cannot tell whether one control replicate is off or whether the group is more variable. Comparisons against Control_gRNA should be read with a bit of caution, although we also have No_gRNA to give a second baseline.
+
 # Preliminary insights
 
 # Methods
