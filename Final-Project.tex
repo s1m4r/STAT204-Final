@@ -659,9 +659,9 @@ RNA-seq, then the same types of data analysis of PCA can be done with
 datasets that are also single cell RNA-seq.
 
 \begin{verbatim}
-R version 4.6.0 (2026-04-24)
+R version 4.6.1 (2026-06-24)
 Platform: aarch64-apple-darwin23
-Running under: macOS Tahoe 26.6.2
+Running under: macOS Tahoe 26.2
 
 Matrix products: default
 BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
@@ -678,49 +678,35 @@ attached base packages:
 [8] base     
 
 other attached packages:
- [1] Seurat_6.0.0                SeuratObject_5.4.0         
- [3] sp_2.2-4                    dplyr_1.2.1                
- [5] ggrepel_0.9.8               ggplot2_4.0.4              
- [7] DESeq2_1.52.0               SummarizedExperiment_1.42.0
- [9] Biobase_2.72.0              MatrixGenerics_1.24.0      
-[11] matrixStats_1.5.0           GenomicRanges_1.64.0       
-[13] Seqinfo_1.2.0               IRanges_2.46.0             
-[15] S4Vectors_0.50.3            BiocGenerics_0.58.1        
-[17] generics_0.1.4             
+ [1] dplyr_1.2.1                 ggrepel_0.9.8              
+ [3] ggplot2_4.0.4               DESeq2_1.52.0              
+ [5] SummarizedExperiment_1.42.0 Biobase_2.72.0             
+ [7] MatrixGenerics_1.24.0       matrixStats_1.5.0          
+ [9] GenomicRanges_1.64.0        Seqinfo_1.2.0              
+[11] IRanges_2.46.0              S4Vectors_0.50.3           
+[13] BiocGenerics_0.58.1         generics_0.1.4             
 
 loaded via a namespace (and not attached):
- [1] pbapply_1.7-5       gridExtra_2.3.1     rlang_1.3.0        
- [4] magrittr_2.0.5      RcppAnnoy_0.0.23    otel_0.3.0         
- [7] ggridges_0.5.7      compiler_4.6.0      reshape2_1.4.5     
-[10] png_0.1-9           systemfonts_1.3.3   vctrs_0.7.3        
-[13] stringr_1.6.0       pkgconfig_2.0.3     crayon_1.5.3       
-[16] fastmap_1.2.0       XVector_0.52.0      labeling_0.4.3     
-[19] rmarkdown_2.32      tzdb_0.5.0          ragg_1.5.2         
-[22] tinytex_0.61        bit_4.6.0           xfun_0.62          
-[25] jsonlite_2.0.0      DelayedArray_0.38.2 BiocParallel_1.46.0
-[28] tweenr_2.0.3        irlba_2.4.1         parallel_4.6.0     
-[31] cluster_2.1.8.3     R6_2.6.1            ica_1.0-3          
-[34] stringi_1.8.9       RColorBrewer_1.1-3  limma_3.68.5       
-[37] parallelly_1.50.0   scattermore_1.2     Rcpp_1.1.2         
-[40] knitr_1.52          future.apply_1.21.0 sctransform_0.4.3  
-[43] readr_2.2.0         Matrix_1.7-6        igraph_2.3.4       
-[46] tidyselect_1.2.1    abind_1.4-8         yaml_2.3.12        
-[49] codetools_0.2-20    listenv_1.1.0       plyr_1.8.9         
-[52] lattice_0.23-1      tibble_3.3.1        withr_3.0.3        
-[55] S7_0.2.2            evaluate_1.0.5      Rtsne_0.17         
-[58] future_1.82.0       fastDummies_1.7.6   polyclip_1.10-7    
-[61] pillar_1.11.1       KernSmooth_2.23-27  vroom_1.7.1        
-[64] RcppHNSW_0.7.0      hms_1.1.4           scales_1.4.0       
-[67] globals_0.20.0      glue_1.8.1          pheatmap_1.0.13    
-[70] tools_4.6.0         RSpectra_0.16-2     locfit_1.5-9.12    
-[73] RANN_2.6.3          dotCall64_1.2       cowplot_1.2.0      
-[76] grid_4.6.0          patchwork_1.3.2     ggforce_0.5.0      
-[79] cli_3.6.6           textshaping_1.0.5   spam_2.11-4        
-[82] S4Arrays_1.12.1     uwot_0.2.5          gtable_0.3.6       
-[85] pls_2.9-0           digest_0.6.39       progressr_1.1.0    
-[88] SparseArray_1.12.3  farver_2.1.2        htmltools_0.5.9    
-[91] lifecycle_1.0.5     httr_1.4.9          statmod_1.5.2      
-[94] bit64_4.8.6         MASS_7.3-66        
+ [1] gtable_0.3.6        xfun_0.62           lattice_0.23-1     
+ [4] tzdb_0.5.0          vctrs_0.7.3         tools_4.6.1        
+ [7] parallel_4.6.1      tibble_3.3.1        pkgconfig_2.0.3    
+[10] pheatmap_1.0.13     Matrix_1.7-6        RColorBrewer_1.1-3 
+[13] S7_1.0.0            lifecycle_1.0.5     compiler_4.6.1     
+[16] farver_2.1.2        textshaping_1.1.0   statmod_1.5.2      
+[19] ggforce_0.5.0       codetools_0.2-20    htmltools_0.5.9    
+[22] yaml_2.3.12         pillar_1.11.1       crayon_1.5.3       
+[25] MASS_7.3-66         BiocParallel_1.46.0 DelayedArray_0.38.2
+[28] limma_3.68.5        abind_1.4-8         tidyselect_1.2.1   
+[31] locfit_1.5-9.12     digest_0.6.39       labeling_0.4.3     
+[34] polyclip_1.10-7     fastmap_1.2.0       grid_4.6.1         
+[37] cli_3.6.6           SparseArray_1.12.3  magrittr_2.0.5     
+[40] S4Arrays_1.12.1     readr_2.2.0         withr_3.0.3        
+[43] scales_1.4.0        bit64_4.8.6         rmarkdown_2.32     
+[46] XVector_0.52.0      bit_4.6.0           otel_0.3.0         
+[49] ragg_1.5.2          hms_1.1.4           evaluate_1.0.5     
+[52] knitr_1.52          rlang_1.3.0         Rcpp_1.1.2         
+[55] glue_1.8.1          tweenr_2.0.3        vroom_1.7.1        
+[58] jsonlite_2.0.0      R6_2.6.1            systemfonts_1.3.4  
 \end{verbatim}
 
 \subsection{AI Use Disclosure}\label{ai-use-disclosure}
@@ -737,37 +723,51 @@ so the grammar suggestions were from the default used in Google Docs.
 {[}1{]} J. Qin, W. Li, B. Lv, Z. Xue, and J. Xue, ``Early
 differentiation and gene expression characteristics of trophoblast
 lineages,'' Biol Reprod, vol.~108, no. 5, pp.~709--719, May 2023, doi:
-10.1093/bi olre/ioad027. {[}2{]} Y. J. Jang, M. Kim, B.-K. Lee, and J.
-Kim, ``Induction of human trophoblast stem-like cells from primed
-pluripotent stem cells,'' Proc Natl Acad Sci U S A, vol.~119, no. 20,
-p.~e2115709119, May 2022, doi: 10.1073/pnas.2115709119. {[}3{]} C.
-Krendl et al., ``GATA2/3-TFAP2A/C transcription factor network couples
-human pluripotent stem cell differentiation to trophectoderm with
-repression of pluripotency,'' Proc Natl Acad Sci U S A, vol.~114, no.
-45, pp.~E9579--E9588, Nov.~2017, doi: 10.1073/pnas.1708341114. {[}4{]}
-C. Zhao et al., ``A comprehensive human embryo reference tool using
-single-cell RNA-sequencing data,'' Nat Methods, vol.~22, no. 1,
-pp.~193--206, 2025, doi: 10.1038/s41592-024-02493-2. {[}5{]} C.
-Guiltinan, G. A. Lodewijk, S. Kozuki, and S. A. Shariati,
+10.1093/bi olre/ioad027.
+
+{[}2{]} Y. J. Jang, M. Kim, B.-K. Lee, and J. Kim, ``Induction of human
+trophoblast stem-like cells from primed pluripotent stem cells,'' Proc
+Natl Acad Sci U S A, vol.~119, no. 20, p.~e2115709119, May 2022, doi:
+10.1073/pnas.2115709119.
+
+{[}3{]} C. Krendl et al., ``GATA2/3-TFAP2A/C transcription factor
+network couples human pluripotent stem cell differentiation to
+trophectoderm with repression of pluripotency,'' Proc Natl Acad Sci U S
+A, vol.~114, no. 45, pp.~E9579--E9588, Nov.~2017, doi:
+10.1073/pnas.1708341114.
+
+{[}4{]} C. Zhao et al., ``A comprehensive human embryo reference tool
+using single-cell RNA-sequencing data,'' Nat Methods, vol.~22, no. 1,
+pp.~193--206, 2025, doi: 10.1038/s41592-024-02493-2.
+
+{[}5{]} C. Guiltinan, G. A. Lodewijk, S. Kozuki, and S. A. Shariati,
 ``Understanding human embryogenesis by building programmable stem
 cell-based models,'' Trends in Cell Biology, vol.~35, no. 11,
-pp.~907--910, Nov.~2025, doi: 10.1016/j.tcb.2025.08.003. {[}6{]} R.
-Patro, G. Duggal, M. I. Love, R. A. Irizarry, and C. Kingsford, ``Salmon
-provides fast and bias-aware quantification of transcript expression,''
-Nat Methods, vol.~14, pp.~417--419, 2017. {[}7{]} C. Soneson, M. I.
-Love, and M. D. Robinson, ``Differential analyses for RNA-seq:
-transcript-level estimates improve gene-level inferences,''
-F1000Research, vol.~4, 1521, 2015. {[}8{]} F. Soncin, et al.,
-``Derivation of functional trophoblast stem cells from primed human
-pluripotent stem cells,'' Stem Cell Reports, June 2022, doi:
-10.1016/j.stemcr.2022.04.013 {[}9{]} M. I. Love, W. Huber, and S.
-Anders, ``Moderated estimation of fold change and dispersion for RNA-seq
-data with DESeq2,'' Genome Biol, vol.~15, 550, 2014. {[}10{]} M. E.
-Ritchie et al., ``limma powers differential expression analyses for
-RNA-sequencing and microarray studies,'' Nucleic Acids Res, vol.~43, no.
-7, e47, 2015. {[}11{]} Y. Hao et al., ``Dictionary learning for
-integrative, multimodal and scalable single-cell analysis,'' Nat
-Biotechnol, vol.~42, pp.~293--304, 2024.
+pp.~907--910, Nov.~2025, doi: 10.1016/j.tcb.2025.08.003.
+
+{[}6{]} R. Patro, G. Duggal, M. I. Love, R. A. Irizarry, and C.
+Kingsford, ``Salmon provides fast and bias-aware quantification of
+transcript expression,'' Nat Methods, vol.~14, pp.~417--419, 2017.
+
+{[}7{]} C. Soneson, M. I. Love, and M. D. Robinson, ``Differential
+analyses for RNA-seq: transcript-level estimates improve gene-level
+inferences,'' F1000Research, vol.~4, 1521, 2015.
+
+{[}8{]} F. Soncin, et al., ``Derivation of functional trophoblast stem
+cells from primed human pluripotent stem cells,'' Stem Cell Reports,
+June 2022, doi: 10.1016/j.stemcr.2022.04.013.
+
+{[}9{]} M. I. Love, W. Huber, and S. Anders, ``Moderated estimation of
+fold change and dispersion for RNA-seq data with DESeq2,'' Genome Biol,
+vol.~15, 550, 2014.
+
+{[}10{]} M. E. Ritchie et al., ``limma powers differential expression
+analyses for RNA-sequencing and microarray studies,'' Nucleic Acids Res,
+vol.~43, no. 7, e47, 2015.
+
+{[}11{]} Y. Hao et al., ``Dictionary learning for integrative,
+multimodal and scalable single-cell analysis,'' Nat Biotechnol, vol.~42,
+pp.~293--304, 2024.
 
 
 \bibliography{bibliography.bib}
