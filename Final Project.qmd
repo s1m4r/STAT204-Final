@@ -481,14 +481,23 @@ Claude was used for debugging the code, mainly because there were errors when im
 
 # References {-}
 [1] J. Qin, W. Li, B. Lv, Z. Xue, and J. Xue, “Early differentiation and gene expression characteristics of trophoblast lineages,” Biol Reprod, vol. 108, no. 5, pp. 709–719, May 2023, doi: 10.1093/bi olre/ioad027. 
-[2] Y. J. Jang, M. Kim, B.-K. Lee, and J. Kim, “Induction of human trophoblast stem-like cells from primed pluripotent stem cells,” Proc Natl Acad Sci U S A, vol. 119, no. 20, p. e2115709119, May 2022, doi: 10.1073/pnas.2115709119. 
-[3] C. Krendl et al., “GATA2/3-TFAP2A/C transcription factor network couples human pluripotent stem cell differentiation to trophectoderm with repression of pluripotency,” Proc Natl Acad Sci U S A, vol. 114, no. 45, pp. E9579–E9588, Nov. 2017, doi: 10.1073/pnas.1708341114. 
-[4] C. Zhao et al., “A comprehensive human embryo reference tool using single-cell RNA-sequencing data,” Nat Methods, vol. 22, no. 1, pp. 193–206, 2025, doi: 10.1038/s41592-024-02493-2.
-[5] C. Guiltinan, G. A. Lodewijk, S. Kozuki, and S. A. Shariati, “Understanding human embryogenesis by building programmable stem cell-based models,” Trends in Cell Biology, vol. 35, no. 11, pp. 907–910, Nov. 2025, doi: 10.1016/j.tcb.2025.08.003.
-[6] R. Patro, G. Duggal, M. I. Love, R. A. Irizarry, and C. Kingsford, "Salmon provides fast and bias-aware quantification of transcript expression," Nat Methods, vol. 14, pp. 417–419, 2017.
-[7] C. Soneson, M. I. Love, and M. D. Robinson, "Differential analyses for RNA-seq: transcript-level estimates improve gene-level inferences," F1000Research, vol. 4, 1521, 2015.
-[8] F. Soncin, et al., “Derivation of functional trophoblast stem cells from primed human pluripotent stem cells,” Stem Cell Reports, June 2022, doi: 10.1016/j.stemcr.2022.04.013 
-[9] M. I. Love, W. Huber, and S. Anders, "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2," Genome Biol, vol. 15, 550, 2014.
-[10] M. E. Ritchie et al., "limma powers differential expression analyses for RNA-sequencing and microarray studies," Nucleic Acids Res, vol. 43, no. 7, e47, 2015.
-[11] Y. Hao et al., "Dictionary learning for integrative, multimodal and scalable single-cell analysis," Nat Biotechnol, vol. 42, pp. 293–304, 2024.
 
+[2] Y. J. Jang, M. Kim, B.-K. Lee, and J. Kim, “Induction of human trophoblast stem-like cells from primed pluripotent stem cells,” Proc Natl Acad Sci U S A, vol. 119, no. 20, p. e2115709119, May 2022, doi: 10.1073/pnas.2115709119. 
+
+[3] C. Krendl et al., “GATA2/3-TFAP2A/C transcription factor network couples human pluripotent stem cell differentiation to trophectoderm with repression of pluripotency,” Proc Natl Acad Sci U S A, vol. 114, no. 45, pp. E9579–E9588, Nov. 2017, doi: 10.1073/pnas.1708341114. 
+
+[4] C. Zhao et al., “A comprehensive human embryo reference tool using single-cell RNA-sequencing data,” Nat Methods, vol. 22, no. 1, pp. 193–206, 2025, doi: 10.1038/s41592-024-02493-2.
+
+[5] C. Guiltinan, G. A. Lodewijk, S. Kozuki, and S. A. Shariati, “Understanding human embryogenesis by building programmable stem cell-based models,” Trends in Cell Biology, vol. 35, no. 11, pp. 907–910, Nov. 2025, doi: 10.1016/j.tcb.2025.08.003.
+
+[6] R. Patro, G. Duggal, M. I. Love, R. A. Irizarry, and C. Kingsford, "Salmon provides fast and bias-aware quantification of transcript expression," Nat Methods, vol. 14, pp. 417–419, 2017.
+
+[7] C. Soneson, M. I. Love, and M. D. Robinson, "Differential analyses for RNA-seq: transcript-level estimates improve gene-level inferences," F1000Research, vol. 4, 1521, 2015.
+
+[8] F. Soncin, et al., “Derivation of functional trophoblast stem cells from primed human pluripotent stem cells,” Stem Cell Reports, June 2022, doi: 10.1016/j.stemcr.2022.04.013.
+
+[9] M. I. Love, W. Huber, and S. Anders, "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2," Genome Biol, vol. 15, 550, 2014.
+
+[10] M. E. Ritchie et al., "limma powers differential expression analyses for RNA-sequencing and microarray studies," Nucleic Acids Res, vol. 43, no. 7, e47, 2015.
+
+[11] Y. Hao et al., "Dictionary learning for integrative, multimodal and scalable single-cell analysis," Nat Biotechnol, vol. 42, pp. 293–304, 2024.
